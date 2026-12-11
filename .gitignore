@@ -1,0 +1,19 @@
+# dependências e builds
+node_modules/
+site/dist/
+
+# material bruto (fotos do cliente, vídeo, saídas das ferramentas)
+# fica só no computador; o site usa as versões tratadas em site/public
+/imagens/
+/video/
+ferramentas/shots/
+
+# anotações internas do projeto (o repositório é público)
+/IDENTIDADE.md
+/PROMPTS-HERO.md
+/referencias/
+
+# configurações locais
+.claude/
+*.log
+.DS_Store
