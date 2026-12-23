@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { HORARIOS, DATAS_ESPECIAIS } from '../dados/grano.js'
+import { h } from '../horario.js'
 
 const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado']
 const DIA_MS = 864e5
@@ -29,8 +30,6 @@ function horasDoDia(meiaNoite) {
   const especial = ESPECIAIS.get(dia.toISOString().slice(0, 10))
   return especial ? especial.horas : (HORARIOS[dia.getUTCDay()] ?? null)
 }
-
-export const h = (n) => `${Math.floor(n)}h${n % 1 ? String(Math.round((n % 1) * 60)).padStart(2, '0') : ''}`
 
 // titulo e detalhe separados para a barra do celular; texto junto para a capa.
 // "Aberto agora · até 20h", "Fechado · abre hoje às 7h", "Fechado · abre amanhã às 7h"

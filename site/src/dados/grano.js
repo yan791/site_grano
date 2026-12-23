@@ -1,3 +1,5 @@
+import { horarioEmFrase, horarioEmLista } from '../horario.js'
+
 // Dados reais da Grano (bio do Instagram @granomaceio, vista em 07/12/2026)
 export const LINKS = {
   ifood:
@@ -14,7 +16,8 @@ export const NOME = 'Grano Padaria & Restaurante'
 export const LOCAL = { rua: 'R. Valdo Omena, 101', bairro: 'Ponta Verde', cidade: 'Maceió', uf: 'AL' }
 export const ENDERECO = `${LOCAL.rua} · ${LOCAL.bairro}, ${LOCAL.cidade}`
 
-// 0 = domingo. Horas em decimal, horário de Maceió.
+// 0 = domingo. Horas em decimal, horário de Maceió. null = fechado o dia todo.
+// É o único lugar para mudar o horário: capa, textos, rodapé e ficha do Google saem daqui.
 export const HORARIOS = {
   0: [7, 14],
   1: [7, 20],
@@ -33,16 +36,13 @@ export const HORARIOS = {
 //   { data: '2026-12-25', nome: 'Natal', horas: null },
 export const DATAS_ESPECIAIS = []
 
-export const HORARIO_TEXTO = [
-  ['Seg a sáb', '7h às 20h'],
-  ['Domingo', '7h às 14h'],
-]
+export const HORARIO_TEXTO = horarioEmLista(HORARIOS)
 
 // Capa (topo do site), no esquema da referência: manuscrita dourada, título grande em serifa
 export const CAPA = {
   manuscrita: 'O pão de cada dia na',
   titulo: 'Ponta Verde',
-  texto: 'Padaria, restaurante e empório em Maceió',
+  texto: 'Padaria e restaurante em Maceió',
   foto: { grande: 'capa/fachada.webp', celular: 'capa/fachada-m.webp', alt: 'Fachada da Grano Padaria à noite, com o letreiro aceso' },
 }
 
@@ -65,7 +65,7 @@ export const SECOES = [
     manuscrita: 'Na Ponta Verde',
     titulo: 'Uma casa para ficar',
     texto:
-      'A vitrine de pães logo na entrada, café na mesa e um salão para quem quer ficar mais um pouco. De segunda a sábado, das 7h às 20h. Domingo, das 7h às 14h.',
+      `A vitrine de pães logo na entrada, café na mesa e um salão para quem quer ficar mais um pouco. ${horarioEmFrase(HORARIOS)}`,
     link: { texto: 'Como chegar', href: LINKS.mapa },
     fotos: [
       { src: 'pares/salao.webp', alt: 'Salão da Grano com a estante de pães e as mesas' },

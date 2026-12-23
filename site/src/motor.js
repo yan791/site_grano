@@ -20,9 +20,8 @@ export function ligarMotor() {
   const lenis = new Lenis({
     lerp: 0.1,
     smoothWheel: true,
-    // o PC do usuário tem os efeitos de animação do Windows desligados;
-    // sem isto o Lenis desliga a rolagem suave sozinho
-    respectReducedMotion: false,
+    // quem pede menos movimento no aparelho fica com a rolagem normal, sem suavização
+    respectReducedMotion: true,
   })
   motor.lenis = lenis
   const quadro = (t) => {

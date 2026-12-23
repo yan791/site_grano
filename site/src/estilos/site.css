@@ -639,6 +639,28 @@ html.pronto .capa__letra {
   .papel__aba::after {
     top: 9px;
   }
+  /* fotos grandes, uma por vez, deslizando com o dedo; a ponta da próxima aparece na borda */
+  .papel__fotos {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(var(--margem) * -1) -36px;
+    padding: 0 var(--margem) 36px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--margem);
+    scrollbar-width: none;
+  }
+  .papel__fotos::-webkit-scrollbar {
+    display: none;
+  }
+  .papel__foto {
+    flex: 0 0 78%;
+    aspect-ratio: 4 / 5;
+    scroll-snap-align: start;
+  }
+  .mesa-faixa {
+    height: clamp(110px, 16vh, 150px);
+  }
   .mesa-faixa__farinha--a {
     width: 120vw;
   }
@@ -650,5 +672,18 @@ html.pronto .capa__letra {
 @media (max-width: 520px) {
   .rodape {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- menos movimento (preferência do aparelho) */
+/* tudo aparece no lugar, sem subir, ampliar nem pulsar; a rolagem suave e a
+   profundidade são desligadas em motor.js e rolagem.js */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
