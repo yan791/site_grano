@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { CAPA } from '../dados/grano.js'
-import { statusAgora } from './status.js'
+import { useStatus } from './status.js'
 import { paralaxe } from '../rolagem.js'
 
 // Capa: a fachada à noite em tela cheia, título centralizado.
@@ -9,7 +9,7 @@ export default function Capa() {
   const raiz = useRef(null)
   const foto = useRef(null)
   const conteudo = useRef(null)
-  const status = statusAgora()
+  const status = useStatus()
 
   useEffect(() => {
     const tira = [paralaxe(foto.current, raiz.current, 0.42), paralaxe(conteudo.current, raiz.current, 0.3)]

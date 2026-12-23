@@ -6,7 +6,13 @@ export const LINKS = {
   instagram: 'https://www.instagram.com/granomaceio/',
 }
 
-export const ENDERECO = 'R. Valdo Omena, 101 · Ponta Verde, Maceió'
+// Endereço do site no ar: usado no link de compartilhamento e na ficha para o Google.
+// Trocar aqui quando tiver domínio próprio.
+export const SITE = 'https://yan791.github.io/site_grano/'
+export const NOME = 'Grano Padaria & Restaurante'
+
+export const LOCAL = { rua: 'R. Valdo Omena, 101', bairro: 'Ponta Verde', cidade: 'Maceió', uf: 'AL' }
+export const ENDERECO = `${LOCAL.rua} · ${LOCAL.bairro}, ${LOCAL.cidade}`
 
 // 0 = domingo. Horas em decimal, horário de Maceió.
 export const HORARIOS = {
@@ -18,6 +24,14 @@ export const HORARIOS = {
   5: [7, 20],
   6: [7, 20],
 }
+
+// Feriados e datas com horário diferente. horas: [abre, fecha] ou null para fechado.
+// O aviso de aberto/fechado, o rodapé e a ficha do Google seguem esta lista;
+// datas que já passaram são ignoradas sozinhas. Só preencher com o horário confirmado pela Grano.
+// Exemplo:
+//   { data: '2026-12-24', nome: 'Véspera de Natal', horas: [7, 14] },
+//   { data: '2026-12-25', nome: 'Natal', horas: null },
+export const DATAS_ESPECIAIS = []
 
 export const HORARIO_TEXTO = [
   ['Seg a sáb', '7h às 20h'],

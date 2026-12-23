@@ -528,6 +528,85 @@ html.pronto .capa__letra {
   color: var(--creme);
 }
 
+.rodape__especiais div {
+  max-width: 290px;
+}
+.rodape__especiais dd {
+  white-space: nowrap;
+}
+.rodape__aviso {
+  margin: 16px 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ouro-claro);
+}
+
+/* ---------------------------------------------------------------- barra do celular */
+.barra {
+  display: none;
+}
+@media (max-width: 760px) {
+  .barra {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 8px 8px 18px;
+    border-radius: 999px;
+    background: rgb(14 11 9 / 0.9);
+    border: 1px solid rgb(216 196 168 / 0.16);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.7);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: var(--creme);
+    opacity: 0;
+    transform: translateY(calc(100% + 24px));
+    transition:
+      opacity 0.4s var(--sai),
+      transform 0.6s var(--mola);
+  }
+  .barra--visivel {
+    opacity: 1;
+    transform: none;
+  }
+}
+.barra__status {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--creme-texto);
+}
+.barra__status strong {
+  font-weight: 500;
+  color: var(--creme);
+}
+.barra__status--aberto strong::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 7px 2px 0;
+  border-radius: 50%;
+  background: #b9d08a;
+  vertical-align: middle;
+  animation: pulso 2.8s var(--sai) infinite;
+}
+.barra__botao {
+  flex: none;
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
 /* ---------------------------------------------------------------- telas menores */
 @media (max-width: 900px) {
   .papel__grade {

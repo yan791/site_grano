@@ -5,6 +5,7 @@ import Secao from './componentes/Secao.jsx'
 import Mesa from './componentes/Mesa.jsx'
 import Faixa from './componentes/Faixa.jsx'
 import Rodape from './componentes/Rodape.jsx'
+import Barra from './componentes/Barra.jsx'
 import { SECOES } from './dados/grano.js'
 import { ligarMotor, motor } from './motor.js'
 
@@ -55,6 +56,7 @@ export default function App() {
         </div>
       </main>
       <Rodape />
+      <Barra />
     </>
   )
 }
