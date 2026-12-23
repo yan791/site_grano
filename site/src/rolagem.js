@@ -4,7 +4,7 @@ import { motor } from './motor.js'
 
 const camadas = new Set()
 // "reduzir movimento" ligado no aparelho: as camadas ficam paradas no lugar
-const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)')
+export const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 // alvo: o elemento que se move; base: um elemento que NÃO se move (é ele que é medido)
 export function paralaxe(alvo, base, vel, { escala = 1 } = {}) {

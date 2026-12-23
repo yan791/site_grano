@@ -354,6 +354,40 @@ html.pronto .capa__letra {
   will-change: transform;
 }
 
+/* setas da tira de fotos: só aparecem no celular, onde as fotos deslizam */
+.papel__galeria {
+  min-width: 0;
+}
+.papel__setas {
+  display: none;
+}
+.papel__setas button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--ouro);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tinta-titulo);
+  cursor: pointer;
+  transition: opacity 0.3s var(--sai);
+}
+.papel__setas button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.papel__setas svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* entrada do texto */
 .papel__texto > * {
   opacity: 0;
@@ -641,7 +675,9 @@ html.pronto .capa__letra {
   }
   /* fotos grandes, uma por vez, deslizando com o dedo; a ponta da próxima aparece na borda */
   .papel__fotos {
+    position: relative;
     display: flex;
+    cursor: grab;
     gap: 12px;
     margin: 0 calc(var(--margem) * -1) -36px;
     padding: 0 var(--margem) 36px;
@@ -652,6 +688,17 @@ html.pronto .capa__letra {
   }
   .papel__fotos::-webkit-scrollbar {
     display: none;
+  }
+  .papel__fotos--arrastando {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+  .papel__setas {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 22px;
   }
   .papel__foto {
     flex: 0 0 78%;
@@ -666,6 +713,13 @@ html.pronto .capa__letra {
   }
   .mesa-faixa__farinha--b {
     width: 100vw;
+  }
+}
+
+/* com mouse ou touchpad o encaixe puxaria a tira de volta em gestos curtos */
+@media (max-width: 760px) and (hover: hover) and (pointer: fine) {
+  .papel__fotos {
+    scroll-snap-type: none;
   }
 }
 
